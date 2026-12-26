@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-15 (Sequoia)
+    runs-on: macos-15
 
     steps:
       - name: Checkout Repository
