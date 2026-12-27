@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-15-intel
+    runs-on: macos-15
 
     steps:
       - name: Checkout Repository
@@ -19,14 +19,14 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen generate
 
-      - name: Build Unsigned Archive
+      - name: Build Unsigned App
         run: |
-          xcodebuild archive \
+          xcodebuild build \
             -project BecisPlayer.xcodeproj \
             -scheme BecisPlayer \
             -configuration Release \
             -sdk iphoneos \
-            -archivePath build/BecisPlayer.xcarchive \
+            -derivedDataPath build \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
@@ -34,7 +34,7 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -r build/BecisPlayer.xcarchive/Products/Applications/BecisPlayer.app Payload/
+          cp -r build/Build/Products/Release-iphoneos/BecisPlayer.app Payload/
           zip -r BecisPlayer.ipa Payload
 
       - name: Upload BecisPlayer.ipa
